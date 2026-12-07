@@ -2,7 +2,7 @@
 
 ## Overview
 
-Corpus tooling for the AI Engineer knowledge base. The scripts pull talks from the AI Engineer YouTube channel, write one note per talk in `01_Videos/`, and rebuild the indexes, theme notes and stats that sit on top. Other scripts classify talks for the second and third books, merge judge runs, and export chapter history for the website. The `test_*.py` files beside them are the negative controls that CI runs.
+Corpus tooling for the AI Engineer knowledge base. The scripts pull talks from the AI Engineer YouTube channel, write one note per talk in `01_Videos/`, and rebuild the indexes, theme notes and stats that sit on top. Other scripts classify talks for the second and third books, merge judge runs, and export chapter history for the website. One gate here asks a different question from all the others: every check in the repo asks whether a sentence is true, and `check_prose_slop.py` asks how it reads. The `test_*.py` files beside them are the negative controls that CI runs.
 
 ## Interface
 
@@ -22,6 +22,7 @@ Gates and reports:
 - `corpus_health.py [--strict]` reports transcript and description debt, stubs and duplicates. Exit 1 on duplicate video ids, on an enriched count below the floor, or with `--strict` on missing transcripts or descriptions [corpus_health.py:main]. Helpers `is_stub(text)`, `enrichment_verdict(enriched, floor)` [corpus_health.py:enrichment_verdict].
 - `check_note_frontmatter.py` validates note frontmatter and sections. Exit 1 on any problem [check_note_frontmatter.py:main].
 - `build_stats.py` writes the project counts. `build() -> Stats`, `render_md(Stats)` [build_stats.py:build].
+- `check_prose_slop.py [--config PATH] [--json]` scores every paragraph of the gated prose with the vendored de-slop detector and fails on the `weak` and `fail` bands. `--config` defaults to `99_Meta/prose-slop.json` [check_prose_slop.py:CONFIG]. Functions `run(config_path) -> (code, report)`, `gated_files(config)`, `scan(paths)`, `detector_fingerprint()` [check_prose_slop.py:run].
 
 Book tooling:
 
@@ -49,6 +50,9 @@ Subdirectory:
 - `build_book_synthesis.py` aborts when a hard-coded note id is missing [build_book_synthesis.py:must]. `classify_third_book.py` aborts when a curated index is missing or is both assigned and excluded [classify_third_book.py:classify].
 - Redaction fails closed: a `forbidden` token from `99_Meta/redactions.json` that survives redaction aborts the write [build_versions.py:_redact].
 - A judge run counts only if `status == "completed"`, it is not agent-judged, and its null native-score share is at most 0.05 [build_judge_scores.py:_completed_runs]. Panel inputs must share one `corpus_snapshot_hash` [panel_merge.py:assemble_output].
+- Prose-slop ratchet: the gate counts offending paragraphs, not a share, so a new chapter is free and a new weak paragraph is not. The `moderate` band is deliberately outside the failing set, because its worst cases are tells inside a speaker's quotation and quoted text is never edited [check_prose_slop.py:FAILING_BANDS].
+- `check_prose_slop.py` exits 1 when no file matches any `surfaces` entry. A gate that scans nothing is not a gate, and it refuses to pass vacuously [check_prose_slop.py:run].
+- The ceiling was measured against one detector, so the gate exits 1 when the sha256 of `99_Meta/vendor/de_slop/flag_slop.py` and `detector_sha256` in the config disagree. A refresh changes the rules and moves every band, so it has to be acknowledged in the same commit [check_prose_slop.py:detector_fingerprint].
 
 ## Side Effects
 
@@ -62,8 +66,11 @@ Subdirectory:
 - `build_versions.py` runs `git log` and `git show` and writes `website/src/data/versions.json` and `website/src/data/versions/NN/` [build_versions.py:main].
 - `build_judge_scores.py` writes `website/src/data/judge-scores.json` [build_judge_scores.py:main]. `panel_merge.py` writes `<runs-dir>/<out>/scores.json` and `run.json` [panel_merge.py:run].
 - Classifiers write `99_Meta/second-book-classification.json`, `99_Meta/third-book-classification.json` and `05_Book_Ideas/Second Book - Part I|II Candidates.md` unless `--dry-run` [classify_second_book.py:write_shortlist], [classify_third_book.py:main].
+- `check_prose_slop.py` is the only script here that writes nothing, calls no network and runs no subprocess. It reads `99_Meta/prose-slop.json`, the vendored detector, and the files the `surfaces` globs match, and inserts `99_Meta/vendor/de_slop` into `sys.path` to import it [check_prose_slop.py:VENDOR], [check_prose_slop.py:scan].
 
 ## Verification
 
 - Run from the repo root: `for t in 99_Meta/scripts/test_*.py; do python3 "$t"; done`
 - CI runs the same files, plus `scripts/test_*.py`, from `.github/workflows/script-tests.yml`.
+- The prose gate also runs on its own in `.github/workflows/prose-gate.yml`, on the prose as well as the tooling, plus a daily 09:00 UTC safety net. Its controls are repeated there on purpose: a gate whose controls fire only under another workflow's path filter can ship broken from a prose-only pull request.
+- `python3 99_Meta/scripts/check_prose_slop.py` for the file and line; `--json` for the per-paragraph report.

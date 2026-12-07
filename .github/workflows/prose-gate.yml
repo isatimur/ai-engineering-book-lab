@@ -1,0 +1,93 @@
+name: prose-gate
+
+# Gates how the published prose READS, which nothing did before.
+#
+# The lab's other gates check what a sentence claims: that a quote is on the
+# tape, that a claim carries its support, that a figure's numbers match the
+# corpus. A chapter could pass all of them and still read as if a model wrote
+# it. `check_prose_slop.py` scores every paragraph of the three book sources
+# and the docs and fails on the `weak` and `fail` bands.
+#
+# The ceiling in `99_Meta/prose-slop.json` is 0 because 0 is what the prose
+# measured the day it was set — 49 files, 73,896 words, no weak paragraph. It
+# costs nothing today and blocks the first one.
+#
+# The `moderate` band is deliberately not gated. Its worst cases are em dashes
+# inside a speaker's quotation, which is protected text nobody should edit. A
+# gate that fires on those is a gate that gets switched off.
+#
+# The path list covers the PROSE as well as the tooling. Gated on
+# '99_Meta/scripts/**' alone, a pull request that rewrote a chapter would
+# trigger nothing — which is the whole class of bug GATES.md catalogues.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/drafting-2/**'
+      - 'public/drafting-3/**'
+      - '05_Book_Ideas/Drafting Layer/**'
+      - 'docs/**.md'
+      - '*.md'
+      - '99_Meta/prose-slop.json'
+      - '99_Meta/vendor/de_slop/**'
+      - '99_Meta/scripts/check_prose_slop.py'
+      - '.github/workflows/prose-gate.yml'
+  pull_request:
+    paths:
+      - 'public/drafting-2/**'
+      - 'public/drafting-3/**'
+      - '05_Book_Ideas/Drafting Layer/**'
+      - 'docs/**.md'
+      - '*.md'
+      - '99_Meta/prose-slop.json'
+      - '99_Meta/vendor/de_slop/**'
+      - '99_Meta/scripts/check_prose_slop.py'
+      - '.github/workflows/prose-gate.yml'
+  schedule:
+    - cron: '0 9 * * *'   # 09:00 UTC daily safety net
+  workflow_dispatch:
+
+jobs:
+  prose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # The gate's own controls. They run in script-tests.yml too, by glob —
+      # repeated here on purpose, because a gate whose controls only run under
+      # a different workflow's path filter can ship broken from a prose-only
+      # pull request, and this job would report its verdict anyway.
+      - name: The gate's negative controls (blocking)
+        run: python3 99_Meta/scripts/test_check_prose_slop.py
+
+      - name: Prose slop ceiling (blocking)
+        run: python3 99_Meta/scripts/check_prose_slop.py
+
+      - name: Open issue on scheduled-run failure
+        if: ${{ failure() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERVER: ${{ github.server_url }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          BODY="The scheduled prose-gate run failed. Either a paragraph in the gated prose now bands weak or fail, or the vendored de-slop detector no longer matches the sha256 the ceiling was measured against.
+
+          See run: ${SERVER}/${REPO}/actions/runs/${RUN_ID}
+
+          Run it locally for the file and line:
+
+              python3 99_Meta/scripts/check_prose_slop.py
+
+          A detector mismatch is not a prose defect — read 99_Meta/vendor/de_slop/PROVENANCE.md before changing anything."
+          gh issue create \
+            --repo "${REPO}" \
+            --title "prose-gate: slop ceiling breached (${DATE})" \
+            --body "${BODY}" \
+            --label "automated"

@@ -53,10 +53,46 @@ guard flips with no code change.
 | `check_note_frontmatter.py` | malformed note frontmatter | ingest-channel.yml |
 | `check_diagram_sync.py` | a figure whose source moved past its render | diagrams-check.yml |
 | `commit_regenerated.sh` | a regen job republishing a stale derived value | stats-regen.yml · evidence-regen.yml |
+| `check_prose_slop.py` | a published paragraph that reads as AI slop | prose-gate.yml · script-tests.yml |
 | `scripts/test_*.py` | the controls above, actually executed | script-tests.yml |
 
 `scripts/check_claims_integrity.py` describes itself as "one command for every
 quote-fidelity check". It runs two of them. Read that docstring as intent.
+
+## The gate on how the prose reads
+
+Every other check above asks whether a sentence is **true**: that the quote is
+on the tape, that the claim carries its support, that the figure's numbers
+match the corpus. A chapter can pass all of them and still read as if a model
+wrote it, and until 2026-12-07 nothing looked.
+
+`check_prose_slop.py` scores every paragraph of the three book sources and the
+docs with a vendored copy of the de-slop detector and fails on the `weak` and
+`fail` bands. The ceiling in `99_Meta/prose-slop.json` is **0**, which is what
+the prose measured the day it was set: 49 files, 73,896 words, 311 surface
+tells, no weak paragraph. A zero ceiling costs nothing today and blocks the
+first one.
+
+Three deliberate limits, each the reason a gate survives:
+
+- **The `moderate` band is not gated.** Its worst cases are em dashes inside a
+  speaker's quotation — "it gets incredibly overwhelming" — and quoted text is
+  never edited. A gate nobody can satisfy is a gate everyone turns off.
+- **The ceiling is a count, not a share**, the same ratchet
+  `corpus_health.py` uses for enrichment. A new chapter is free; a new weak
+  paragraph is not.
+- **It cannot see hollowness.** The detector measures surface tells. A
+  paragraph with no tell at all can still have no point to make. No gate
+  catches that; a reader does.
+
+The detector is vendored at `99_Meta/vendor/de_slop/`, pinned by sha256 in the
+config, and the gate fails when the two disagree — a rule change moves every
+band, so a refresh has to be acknowledged rather than silently absorbed. See
+`99_Meta/vendor/de_slop/PROVENANCE.md`.
+
+It was made to fail on purpose before being trusted: a slop paragraph dropped
+into a gated surface took the run to exit 1 naming `file:line`, and removing
+it took it back to 0.
 
 ## Running them by hand
 
@@ -73,6 +109,9 @@ python3 99_Meta/scripts/anchor/check_time_bound_evidence.py --max-age-days 90
 
 # corpus integrity — duplicates fail with or without --strict
 python3 99_Meta/scripts/corpus_health.py
+
+# how the prose reads; --json for the per-paragraph report
+python3 99_Meta/scripts/check_prose_slop.py
 ```
 
 ## Two gates that fail differently, on purpose
