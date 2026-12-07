@@ -202,9 +202,11 @@ The data flows one way:
 
 `scripts/` holds the gates that check this chain, plus the build, cover and audiobook tools.
 
+Those gates all ask whether a sentence is true: the quote is on the tape, the claim carries its support, the figure's numbers match the corpus. A chapter can pass every one of them and still read as if a model wrote it. `99_Meta/scripts/check_prose_slop.py` is the one gate that asks how the prose reads, scoring every paragraph of the three book sources and the docs against a vendored copy of the de-slop detector.
+
 ### Subdirectories & System Boundaries
 
-- `99_Meta`: [./99_Meta/README.md](./99_Meta/README.md) — corpus back office. Ingest (`ingest_ai_engineer_videos.py:rebuild_corpus_artifacts`, the single writer of corpus artifacts), corpus gates, judge-score merging, stats and versions exports, and the `anchor/` quote-to-transcript toolkit.
+- `99_Meta`: [./99_Meta/README.md](./99_Meta/README.md) — corpus back office. Ingest (`ingest_ai_engineer_videos.py:rebuild_corpus_artifacts`, the single writer of corpus artifacts), corpus gates, the prose gate (`check_prose_slop.py`), judge-score merging, stats and versions exports, the `anchor/` quote-to-transcript toolkit, and `vendor/de_slop/` (one vendored third-party file, see its [PROVENANCE.md](./99_Meta/vendor/de_slop/PROVENANCE.md)).
 - `diagrams`: [./diagrams/README.md](./diagrams/README.md) — Excalidraw sources and their Python generators. `_update_corpus_counts.py` keeps printed corpus counts in step with `99_Meta/Corpus Stats.md` (`--check` gate). `covers/_grow_specimen.py` grows the cover plates from `01_Videos/`.
 - `remotion`: [./remotion/README.md](./remotion/README.md) — Remotion project for the chapter explainer videos (`Chapter01`, `Chapter02`) and per-chapter og:image cards (`OgCard`, `npm run render:og`).
 - `scripts`: [./scripts/README.md](./scripts/README.md) — integrity gates (`check_claims_integrity.py`, `check_book_consistency.py`, `verify_artifact_anchors.py`, `check_diagram_sync.py`), build, sync and cover shell scripts, `audiobook_gen/` (ACX audiobook renderer) and `mash_agent/` (agent-judged book-mash runs).
@@ -217,6 +219,8 @@ The data flows one way:
 - Generated notes and data files belong to their scripts: change the script and regenerate, never the output (`99_Meta/scripts/ingest_ai_engineer_videos.py:rebuild_corpus_artifacts`, `website/scripts/gen-press-explainer.mjs`).
 - Each website page has one canonical domain (`website/src/data/book.ts:publicUrl`). `PRESS_PATH_PREFIXES` has copies in `book.ts`, `middleware.ts` and `gen-sitemap.mjs` that must agree.
 - Gates exit 0 on pass and 1 on drift; `check_claims_integrity.py` exits 2 when a check crashes.
+- A gate that cannot fail is worse than no gate, because it looks like verification. The quote-fidelity checks pass vacuously in CI for a reason the row above records; `99_Meta/scripts/check_prose_slop.py` refuses to, and exits 1 when its `surfaces` list matches no file.
+- Ratchets gate a count, never a share: `99_Meta/corpus-quality.json` holds the enriched-note floor and `99_Meta/prose-slop.json` the weak-or-fail paragraph ceiling. `prose-slop.json` also pins the sha256 of the detector that measured the ceiling, and the gate exits 1 when the pin and the vendored file disagree.
 
 ### Global Side Effects
 
@@ -232,6 +236,7 @@ The data flows one way:
 - Anchor toolkit: `cd 99_Meta/scripts/anchor && python3 -m unittest discover -p 'test_*.py'`
 - Diagram gates: `python3 diagrams/_update_corpus_counts.py --check` and `python3 diagrams/covers/_grow_specimen.py --check`
 - Quote fidelity (local only): `python3 scripts/check_claims_integrity.py`
+- Prose slop: `python3 99_Meta/scripts/check_prose_slop.py` (what `.github/workflows/prose-gate.yml` runs, after its negative controls)
 
 ---
 

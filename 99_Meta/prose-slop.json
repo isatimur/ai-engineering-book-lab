@@ -1,0 +1,17 @@
+{
+  "weak_or_fail_ceiling": 0,
+  "recorded_on": "2026-12-07",
+  "detector_sha256": "b83e5737cd2340de2f4eafab33a427e250cf5cc0c491e1b2fbb1f12bf8a5b4d2",
+  "surfaces": [
+    "05_Book_Ideas/Drafting Layer/AI Engineering Book - Manuscript Draft.md",
+    "public/drafting-2/*.md",
+    "public/drafting-3/*.md",
+    "docs/*.md",
+    "docs/adr/*.md",
+    "*.md"
+  ],
+  "what_this_is": "The number of paragraphs in the gated prose that the de-slop detector bands weak or fail. check_prose_slop.py fails if it rises above this ceiling: a new chapter is free, a new weak paragraph is not. Zero is the honest ceiling because zero is what the prose measured on the day it was set.",
+  "why_not_the_moderate_band": "27 paragraphs band moderate, and the three lowest-scoring in book 1 are driven by tells inside a speaker's quotation — 'it gets incredibly overwhelming', 'a slop test is better than no test'. Quoted text is never edited, so gating moderate would mean a gate nobody can satisfy, which is a gate everyone turns off.",
+  "why_public_drafting_is_absent": "public/drafting/ is generated from the book 1 manuscript by scripts/sync_manuscript_to_public.py. Gating the copy as well as the source reports one defect twice and invites an edit the next sync reverts.",
+  "what_it_cannot_see": "Surface tells only. A paragraph with no slop pattern can still be hollow — weak because it has no claim to make. No detector catches that; a reader does."
+}
