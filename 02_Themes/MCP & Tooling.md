@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 188
+- Total tagged videos: 192
 
 ## Cross-video synthesis
 
-- This theme appears across 188 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Coding Agents (124), Agent Architecture (117), Evals & Reliability (28).
+- This theme appears across 192 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Coding Agents (128), Agent Architecture (121), Evals & Reliability (28).
 - Representative talks: #11 Code Mode: Let the Code do the Talking - Sunil Pai, Cloudflare; #12 The Future of MCP — David Soria Parra, Anthropic; #21 One Registry to Rule them All - Sonny Merla, Mauro Luchetti, & Mattia Redaelli, Quantyca.
 
 ## Seed videos
@@ -200,6 +200,10 @@
 - [[1499-LnQce-eHm8k-your-ai-agent-wants-your-data-here-s-how-to-lock-it-down-jeff-smith-oracle|#1499 — Your AI Agent Wants Your Data. Here's How to Lock It Down - Jeff Smith, Oracle]]
 - [[1631-EaOit1mmR9g-how-financial-planners-with-zero-coding-experience-built-their-own-agents-matt-ragone-rang|#1631 — How Financial Planners With Zero Coding Experience Built Their Own Agents - Matt Ragone, Range]]
 - [[1649-YV1x6gCdgQA-teach-your-ai-agent-to-build-products-everyone-can-use-jemima-abu-cais|#1649 — Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS]]
+- [[1704-ktbAVYsAxpk-the-agents-were-fine-everything-around-them-broke-joey-wang-harvey|#1704 — The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey]]
+- [[1808-438fSpJ-FjE-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley|#1808 — Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley]]
+- [[1821-cjiIvQqN5eI-proactive-agent-engineering-sydney-runkle-langchain|#1821 — Proactive Agent Engineering — Sydney Runkle, LangChain]]
+- [[1823-5cLSqc4i3WY-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gimlet-labs|#1823 — What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs]]
 
 ## Notes
 

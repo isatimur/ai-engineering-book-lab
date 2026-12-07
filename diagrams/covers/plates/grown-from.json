@@ -1,20 +1,20 @@
 {
-  "notes": 1469,
-  "grown_on": "2026-11-18",
+  "notes": 1552,
+  "grown_on": "2026-12-07",
   "forms": {
     "from-copilot-to-colleague": "rosette",
     "the-model-layer-and-the-long-tail": "longtail",
     "the-shape-of-the-work": "delta"
   },
   "theme_mix": {
-    "Coding Agents": 906,
-    "Org Design & Leadership": 164,
-    "RAG & Retrieval": 102,
-    "Models & Inference": 91,
-    "Evals & Reliability": 80,
-    "MCP & Tooling": 46,
-    "Voice & Realtime": 31,
-    "Agent Architecture": 30,
+    "Coding Agents": 959,
+    "Org Design & Leadership": 150,
+    "Models & Inference": 101,
+    "RAG & Retrieval": 100,
+    "Evals & Reliability": 87,
+    "Agent Architecture": 57,
+    "MCP & Tooling": 47,
+    "Voice & Realtime": 32,
     "Security & Guardrails": 17,
     "General AI Engineering": 2
   },

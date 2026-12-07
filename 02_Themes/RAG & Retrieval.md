@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 166
+- Total tagged videos: 169
 
 ## Cross-video synthesis
 
-- This theme appears across 166 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Org Design & Leadership (35), Evals & Reliability (29), Coding Agents (23).
+- This theme appears across 169 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Org Design & Leadership (35), Evals & Reliability (29), Coding Agents (25).
 - Representative talks: #4 Building Generative Image & Video models at Scale - Sander Dieleman (Veo and Nano Banana); #8 Full Workshop: Build Your Own Deep Research Agents - Louis-François Bouchard, Paul Iusztin, Samridhi; #13 How Google DeepMind is researching the next Frontier of AI for Gemini — Raia Hadsell, VP of Research.
 
 ## Seed videos
@@ -178,6 +178,9 @@
 - [[1397-laQ8wMysnkk-buying-gpus-should-work-like-buying-stocks-carmen-li-compute-exchange|#1397 — Buying GPUs Should Work Like Buying Stocks — Carmen Li, Compute Exchange]]
 - [[1399-GCse4OMzY8U-why-compute-still-trades-in-group-chats-affaan-mustafa-alejandro-soumah-fernandez-jump-tra|#1399 — Why Compute Still Trades in Group Chats — Affaan Mustafa & Alejandro Soumah Fernandez, Jump Trading]]
 - [[1588-MpkARD5pq-M-robots-will-be-trained-on-video-games-pim-de-witte-general-intuition|#1588 — Robots Will Be Trained on Video Games - Pim de Witte, General Intuition]]
+- [[1692-Gs4Ho0ub3a4-ai-engineer-nyc-2026-closing-remarks-ksenia-se-turing-post-swyx-ai-engineer|#1692 — AI Engineer NYC 2026 Closing Remarks - Ksenia Se, Turing Post & swyx, AI Engineer]]
+- [[1725-TlOAhw9t5DA-merge-is-the-bottleneck-prasanna-sankar-vorflux|#1725 — Merge Is the Bottleneck - Prasanna Sankar, Vorflux]]
+- [[1735-cWrYEBlWpcY-stop-shipping-llm-settings-that-only-win-on-paper-rohan-pandey-balaji-varadarajan-digitalo|#1735 — Stop Shipping LLM Settings That Only Win on Paper - Rohan Pandey & Balaji Varadarajan, DigitalOcean]]
 
 ## Notes
 
