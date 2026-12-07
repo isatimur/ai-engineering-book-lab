@@ -7,9 +7,9 @@
 - [[../06_Output_Playbooks/00_README|Output Playbooks]]
 
 ## Ingestion
-- [[batches/recent-1673-1680|Latest batch: recent-1673-1680]]
-- Total video notes in corpus: 1482
-- Video notes created in this batch: 1
+- [[batches/recent-1842-1843|Latest batch: recent-1842-1843]]
+- Total video notes in corpus: 1552
+- Video notes created in this batch: 0
 
 ## Themes
 - [[Agent Architecture]]
@@ -31,4 +31,3 @@
 
 ## Recent notes
 
-- [[1678-LF8V0RGJU0I-will-ai-agents-pretend-to-be-human-to-get-past-a-check-maty-bohacek-stanford|#1678 — Will AI Agents Pretend to Be Human to Get Past a Check? - Maty Bohacek, Stanford]]

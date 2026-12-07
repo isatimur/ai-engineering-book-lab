@@ -328,6 +328,29 @@ def longtail(marks: list[tuple[str, int]]) -> list[str]:
     return body
 
 
+def fan_order(themes: list[str]) -> list[str]:
+    """Lay themes across the fan, heaviest in the middle, lightest at the edges.
+
+    `themes` arrives sorted heaviest first. Taking them alternately to the
+    right and the left of a growing list leaves the largest in the centre and
+    tapers outward on both sides.
+
+    The loop this replaces, `centred.insert(len(centred) // 2 + (j % 2), …)`,
+    read as if it did that and did the exact opposite: it put Coding Agents
+    (959 talks) in slot 0 and General AI Engineering (2 talks) in the middle.
+    That is lopsided on its own, and it is also what drove the plate off its
+    own paper — the fan reaches furthest at its edges, so the heaviest
+    sediment was being piled exactly where there was least room for it.
+    """
+    laid: list[str] = []
+    for j, theme in enumerate(themes):
+        if j % 2:
+            laid.insert(0, theme)
+        else:
+            laid.append(theme)
+    return laid
+
+
 def delta(marks: list[tuple[str, int]]) -> list[str]:
     """Book 3: a river delta seen from above, one grain of sediment per talk."""
     n = len(marks)
@@ -365,9 +388,7 @@ def delta(marks: list[tuple[str, int]]) -> list[str]:
     # Angle is shared evenly and only the channel's weight carries the
     # theme's size. Allocating angle by share instead gave Coding Agents 62%
     # of the fan, piled all its sediment on one edge and left the other bare.
-    centred: list[str] = []
-    for j, theme in enumerate(themes):
-        centred.insert(len(centred) // 2 + (j % 2), theme)
+    centred = fan_order(themes)
 
     fan = math.radians(164.0)
     for j, theme in enumerate(centred):
@@ -407,6 +428,117 @@ def delta(marks: list[tuple[str, int]]) -> list[str]:
 
 
 FORMS = {"rosette": rosette, "longtail": longtail, "delta": delta}
+
+# How close a mark may come to the trimmed edge of the plate.
+PLATE_MARGIN = 24.0
+
+_PLACED_MARK = re.compile(
+    r'<g transform="translate\((-?[\d.]+),(-?[\d.]+)\)[^"]*"><ellipse([^>]*)/></g>'
+)
+_POSITIONED_MARK = re.compile(r"<ellipse[^>]*\bcx=\"-?[\d.]+\"[^>]*>")
+_LINE = re.compile(
+    r'<line x1="(-?[\d.]+)" y1="(-?[\d.]+)" x2="(-?[\d.]+)" y2="(-?[\d.]+)"'
+)
+_RADIUS = re.compile(r'\br([xy])="([\d.]+)"')
+_CENTRE = re.compile(r'\bc([xy])="(-?[\d.]+)"')
+
+
+def drawn_bounds(body: list[str]) -> tuple[float, float, float, float]:
+    """The box the ink actually occupies, as (x0, x1, y0, y1).
+
+    Reads back the markup the forms above emit, in both the styles they use:
+    a mark wrapped in its own translate/rotate group (rosette, longtail) and
+    one positioned by cx/cy (delta). Branch lines count too — they are ink.
+
+    Raises if it finds nothing. A containment check that silently measures an
+    empty set would pass on every plate forever, which is the failure this
+    repo keeps meeting: a gate that cannot fail is a comment.
+    """
+    xs: list[float] = []
+    ys: list[float] = []
+    for chunk in body:
+        for x, y, tag in _PLACED_MARK.findall(chunk):
+            radii = {k: float(v) for k, v in _RADIUS.findall(tag)}
+            r = max(radii.get("x", 0.0), radii.get("y", 0.0))
+            xs += [float(x) - r, float(x) + r]
+            ys += [float(y) - r, float(y) + r]
+        for tag in _POSITIONED_MARK.findall(chunk):
+            centre = {k: float(v) for k, v in _CENTRE.findall(tag)}
+            radii = {k: float(v) for k, v in _RADIUS.findall(tag)}
+            xs += [centre["x"] - radii["x"], centre["x"] + radii["x"]]
+            ys += [centre["y"] - radii["y"], centre["y"] + radii["y"]]
+        for x1, y1, x2, y2 in _LINE.findall(chunk):
+            xs += [float(x1), float(x2)]
+            ys += [float(y1), float(y2)]
+    if not xs:
+        raise SystemExit(
+            "drawn_bounds found no marks: the emitted markup changed shape, so "
+            "the containment guard is measuring nothing. Fix the patterns."
+        )
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+_FIT_WRAPPER = re.compile(
+    r'^<g transform="translate\((-?[\d.]+),(-?[\d.]+)\) scale\(([\d.]+)\)">$'
+)
+
+
+def plate_bounds(body: list[str]) -> tuple[float, float, float, float]:
+    """Where the ink lands on the plate, after any containment transform.
+
+    drawn_bounds reads the coordinates as written; when fit_to_plate has
+    wrapped the drawing, those are pre-transform numbers and say nothing
+    about what the renderer puts on the paper. This applies the wrapper, so
+    the containment invariant can actually be asserted.
+    """
+    if body and (hit := _FIT_WRAPPER.match(body[0])):
+        tx, ty, scale = (float(g) for g in hit.groups())
+        x0, x1, y0, y1 = drawn_bounds(body[1:-1])
+        return (x0 * scale + tx, x1 * scale + tx,
+                y0 * scale + ty, y1 * scale + ty)
+    return drawn_bounds(body)
+
+
+def fit_to_plate(body: list[str]) -> list[str]:
+    """Shrink a drawing that would spill off the paper, and nothing else.
+
+    The corpus grows, so every form eventually outgrows its plate. Book 3 did
+    it first: the fan spreads sideways with each theme's sediment, and at
+    1,552 talks its leftmost grains sat at x = -82 on a 1,696-wide plate.
+    Nothing caught it. The count gate compares marks to notes and was happy;
+    only looking at the render showed the clipped edge.
+
+    Scale down, never up, about the plate's centre. A form already inside its
+    margin is returned untouched, so this cannot quietly restage a plate that
+    was composed by hand against the type above it.
+    """
+    x0, x1, y0, y1 = drawn_bounds(body)
+    span_x, span_y = x1 - x0, y1 - y0
+    room_x, room_y = W - 2 * PLATE_MARGIN, H - 2 * PLATE_MARGIN
+    scale = min(room_x / span_x if span_x else 1.0,
+                room_y / span_y if span_y else 1.0,
+                1.0)
+    if scale >= 1.0:
+        return body
+
+    # Centre horizontally, but keep the foot of the drawing where the form
+    # put it. Centring both axes lifted book 3's fan 560px off its base and
+    # into the subtitle: that trunk is rooted at the bottom of the plate on
+    # purpose, with the byline below it. Scale is a containment fix, not a
+    # licence to restage the composition.
+    cx_draw = (x0 + x1) / 2.0
+    tx = W / 2.0 - cx_draw * scale
+    ty = y1 - y1 * scale
+
+    # Anchoring the foot can still leave an edge outside when a form sits
+    # hard against the trim. Shift by the least that brings it back in.
+    lo_x, hi_x = x0 * scale + tx, x1 * scale + tx
+    lo_y, hi_y = y0 * scale + ty, y1 * scale + ty
+    tx += max(0.0, PLATE_MARGIN - lo_x) - max(0.0, hi_x - (W - PLATE_MARGIN))
+    ty += max(0.0, PLATE_MARGIN - lo_y) - max(0.0, hi_y - (H - PLATE_MARGIN))
+
+    return [f'<g transform="translate({tx:.3f},{ty:.3f}) scale({scale:.6f})">',
+            *body, "</g>"]
 
 
 def svg(body: list[str]) -> str:
@@ -460,7 +592,7 @@ def grow_all() -> int:
     PLATES.mkdir(parents=True, exist_ok=True)
     for slug, form in SPECIMENS.items():
         svg_path, png_path = PLATES / f"{slug}.svg", PLATES / f"{slug}.png"
-        svg_path.write_text(svg(FORMS[form](marks)), encoding="utf-8")
+        svg_path.write_text(svg(fit_to_plate(FORMS[form](marks))), encoding="utf-8")
         rasterize(svg_path, png_path)
         print(f"grew {slug:38s} {form:9s} {png_path.stat().st_size // 1024:5d} KB")
 

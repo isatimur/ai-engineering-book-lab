@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 932
+- Total tagged videos: 1001
 
 ## Cross-video synthesis
 
-- This theme appears across 932 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Agent Architecture (763), Evals & Reliability (712), MCP & Tooling (124).
+- This theme appears across 1001 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Agent Architecture (831), Evals & Reliability (774), MCP & Tooling (128).
 - Representative talks: #1 It Ain't Broke: Why Software Fundamentals Matter More Than Ever — Matt Pocock, AI Hero @mattpocockuk; #4 Building Generative Image & Video models at Scale - Sander Dieleman (Veo and Nano Banana); #5 How AI is changing Software Engineering: A Conversation with Gergely Orosz, @The Pragmatic Engineer.
 
 ## Seed videos
@@ -944,6 +944,75 @@
 - [[1665-SE6POOEjh4I-can-ai-agents-beat-wall-street-at-predicting-earnings-ashwin-paranjape-samaya-ai|#1665 — Can AI Agents Beat Wall Street at Predicting Earnings? - Ashwin Paranjape, Samaya AI]]
 - [[1672-1NWnSwCB4NM-your-kv-cache-can-spot-attacks-on-your-ai-agents-ari-azarafrooz-intrinsec-ai|#1672 — Your KV Cache Can Spot Attacks on Your AI Agents - Ari Azarafrooz, Intrinsec AI]]
 - [[1678-LF8V0RGJU0I-will-ai-agents-pretend-to-be-human-to-get-past-a-check-maty-bohacek-stanford|#1678 — Will AI Agents Pretend to Be Human to Get Past a Check? - Maty Bohacek, Stanford]]
+- [[1685-BTtyguoPvBU-how-one-founder-manages-20-ai-coding-agents-at-once-ryan-carson-untangle|#1685 — How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle]]
+- [[1687-Xw9utONfhIY-what-your-coding-agent-can-t-see-in-the-code-tom-moor-linear|#1687 — What Your Coding Agent Can't See in the Code - Tom Moor, Linear]]
+- [[1688-Enn9dVrRXAo-stop-doing-agent-archaeology-on-your-team-s-code-richard-feldman-delta|#1688 — Stop Doing Agent Archaeology on Your Team's Code - Richard Feldman, Delta]]
+- [[1689-WJTQBENv0KI-how-ramp-tests-its-ai-bookkeeping-agent-before-customers-do-ryan-stevens-ramp|#1689 — How Ramp Tests Its AI Bookkeeping Agent Before Customers Do - Ryan Stevens, Ramp]]
+- [[1690-3nDMYV-QHLs-training-your-own-agent-models-with-rl-is-now-practical-jason-mancuso-modal|#1690 — Training Your Own Agent Models With RL Is Now Practical - Jason Mancuso, Modal]]
+- [[1692-Gs4Ho0ub3a4-ai-engineer-nyc-2026-closing-remarks-ksenia-se-turing-post-swyx-ai-engineer|#1692 — AI Engineer NYC 2026 Closing Remarks - Ksenia Se, Turing Post & swyx, AI Engineer]]
+- [[1694-ATMcd9tkhhc-stop-chatting-with-spreadsheets-francesco-galletta-felippe-felisola-caso-monzo|#1694 — Stop Chatting With Spreadsheets — Francesco Galletta & Felippe Felisola Caso, Monzo]]
+- [[1695-yH7_SIIgI-Y-an-agent-that-fixes-its-own-mistakes-saloni-gandhi-ziwei-guo-linkedin|#1695 — An Agent That Fixes Its Own Mistakes - Saloni Gandhi & Ziwei Guo, LinkedIn]]
+- [[1696-MQiojLnK-E0-60-of-our-data-prs-now-merge-with-no-human-review-chetas-joshi-robinhood|#1696 — 60% of Our Data PRs Now Merge With No Human Review - Chetas Joshi, Robinhood]]
+- [[1701-_7P580m4kPY-you-can-t-tell-what-an-agent-skill-will-do-by-reading-it-roey-ben-chaim-zenity|#1701 — You Can't Tell What an Agent Skill Will Do by Reading It - Roey Ben Chaim, Zenity]]
+- [[1704-ktbAVYsAxpk-the-agents-were-fine-everything-around-them-broke-joey-wang-harvey|#1704 — The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey]]
+- [[1706-ntVpbyDTYaQ-your-self-hosted-llm-needs-to-say-no-harshul-jain-parv-khatri-audible-sap|#1706 — Your Self-Hosted LLM Needs to Say No - Harshul Jain & Parv Khatri, Audible & SAP]]
+- [[1708-_NBx2NNOuA4-give-your-on-call-its-own-ai-teammate-swaapnika-motapothula-chinmay-gandhi-vlad-tsvang-met|#1708 — Give Your On-Call Its Own AI Teammate - Swaapnika Motapothula, Chinmay Gandhi & Vlad Tsvang, Meta]]
+- [[1713-gbeuC0ud1p4-your-pr-says-the-tests-passed-prove-it-stephen-chin-cassandra-chin|#1713 — Your PR Says the Tests Passed. Prove It. - Stephen Chin & Cassandra Chin]]
+- [[1714-KdG9OSOtJOA-why-no-one-agrees-on-what-their-ai-tokens-cost-pratyusha-duvvuri-cisco|#1714 — Why No One Agrees on What Their AI Tokens Cost - Pratyusha Duvvuri, Cisco]]
+- [[1718-3Krz7Rdd4JI-every-company-is-building-agents-that-can-t-work-together-justin-schroeder-standard-agents|#1718 — Every Company Is Building Agents That Can't Work Together - Justin Schroeder, Standard Agents]]
+- [[1719-fTUinMqA1XQ-your-team-s-agents-are-all-shipping-to-the-same-code-at-once-patrick-debois-tessl|#1719 — Your Team's Agents Are All Shipping to the Same Code at Once - Patrick Debois, Tessl]]
+- [[1723-DxP5aW4VknQ-your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda-microsoft|#1723 — Your Sub-Agents Are a Distributed System. Treat Them Like One. - Girish Konda, Microsoft]]
+- [[1724-hFNbPmzzcEs-your-agent-doesn-t-need-an-llm-for-every-decision-raymond-weitekamp-openprose|#1724 — Your Agent Doesn't Need an LLM for Every Decision - Raymond Weitekamp, OpenProse]]
+- [[1725-TlOAhw9t5DA-merge-is-the-bottleneck-prasanna-sankar-vorflux|#1725 — Merge Is the Bottleneck - Prasanna Sankar, Vorflux]]
+- [[1728-iK9gmxXyBR0-pick-problems-that-survive-when-ai-solves-coding-ara-khan-cline|#1728 — Pick Problems That Survive When AI Solves Coding - Ara Khan, Cline]]
+- [[1732-D_4Rn6uLdQM-225-000-lines-of-tests-written-and-merged-by-agents-kush-agrawal-duolingo|#1732 — 225,000 Lines of Tests, Written and Merged by Agents - Kush Agrawal, Duolingo]]
+- [[1734-yzx4IuEh_tU-your-skill-md-is-70-stuff-the-model-already-knows-nikolay-petrov-intel|#1734 — Your SKILL.md Is 70% Stuff the Model Already Knows - Nikolay Petrov, Intel]]
+- [[1736-vlfCjWuv4es-rethinking-claude-code-best-practices-lydia-hallie-anthropic|#1736 — Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic]]
+- [[1737-rS36lYuvXQ8-your-agent-hates-your-cli-ayush-bhardwaj-allos-ai|#1737 — Your Agent Hates Your CLI - Ayush Bhardwaj, Allos AI]]
+- [[1741-O_zcc6Xl12g-all-code-is-slop-except-mine-lauren-tan-spacexsi|#1741 — All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI]]
+- [[1744-0EnLxIbAvYk-your-spec-has-bugs-catch-them-before-your-agent-codes-rajath-mahendrappa-kotyal-aws|#1744 — Your Spec Has Bugs. Catch Them Before Your Agent Codes. - Rajath Mahendrappa Kotyal, AWS]]
+- [[1745-Cyt3LU8TyNc-where-is-all-the-automation-diogo-almeida-typesafe-ai|#1745 — "Where is all the automation?" — Diogo Almeida, TypeSafe AI]]
+- [[1747-IPh9YsWvDQk-new-ways-of-working-with-codex-dominik-kundel-charlie-guo-openai|#1747 — New Ways of Working with Codex — Dominik Kundel & Charlie Guo, OpenAI]]
+- [[1749-U92J5mCDLMc-40x-more-merged-prs-with-2-7x-the-engineers-walden-yan-cpo-cognition|#1749 — 40x More Merged PRs With 2.7x the Engineers — Walden Yan, CPO, Cognition]]
+- [[1750-vg3JdjGuJwM-every-correction-you-give-your-agent-is-data-brian-douglas-paper-compute|#1750 — Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute]]
+- [[1756-xRJMiaUoD_8-the-sweet-side-of-the-bitter-lesson-thariq-shihipar-independent|#1756 — The Sweet Side of the Bitter Lesson — Thariq Shihipar, Independent]]
+- [[1762-0LeT996Hz3E-engineer-your-coding-agents-like-any-other-system-zach-lloyd-warp|#1762 — Engineer Your Coding Agents Like Any Other System — Zach Lloyd, Warp]]
+- [[1764-UCL4K36SHp0-how-i-cloned-adobe-with-ai-brandon-thomas-artcraft|#1764 — How I cloned Adobe with AI — Brandon Thomas, ArtCraft]]
+- [[1766-fTHByDwTxGM-post-training-gemini-4-for-real-engineering-work-melvin-johnson-google-deepmind|#1766 — Post-Training Gemini 4 for Real Engineering Work — Melvin Johnson, Google DeepMind]]
+- [[1767-pZWPq_ZAmM4-what-it-takes-to-set-intelligence-free-fabian-hedin-cto-lovable|#1767 — What it takes to set intelligence free — Fabian Hedin, CTO, Lovable]]
+- [[1769-9RKrSF9d2SE-2026-in-llms-simon-willison|#1769 — 2026 in LLMs — Simon Willison]]
+- [[1772-JNexz3Tbiu8-build-the-workshop-before-the-software-factory-armin-ronacher-earendil|#1772 — Build the Workshop Before the Software Factory — Armin Ronacher, Earendil]]
+- [[1776--NFMsM2y0Vk-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-horthy-factory|#1776 — 12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory]]
+- [[1778-TvsF67C2F54-how-to-ship-millions-of-lines-of-agent-written-code-jarred-sumner-anthropic|#1778 — How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic]]
+- [[1782-SRhXgeNluIk-software-factories-escape-from-trash-mountain-steve-yegge-gas-town|#1782 — Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town]]
+- [[1783-Xyb1Bn_L2U4-how-21-people-built-a-100m-agent-company-quinn-slack-amp|#1783 — How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp]]
+- [[1784-wrfbI5eyLAI-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-martin-anthropic|#1784 — 1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic]]
+- [[1789-bFcob2p6u3A-execution-is-free-how-ambitious-are-you-jason-liu-openai|#1789 — Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI]]
+- [[1797-5hhlNHRVxB4-autocomplete-for-actions-system-one-from-the-ui-to-the-db-scott-roberts-workday|#1797 — Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday]]
+- [[1799-MDI81OaZAD4-how-to-build-an-agent-that-builds-the-culture-zach-bruggeman-ramp|#1799 — How to build an agent that builds the culture — Zach Bruggeman, Ramp]]
+- [[1801-GKSQYbELDzw-what-runs-where-local-ai-in-production-ahmad-osman-osmantic|#1801 — What Runs Where? Local AI in Production — Ahmad Osman, Osmantic]]
+- [[1803-cYcYfM9Mvwo-why-cloudflare-became-a-neolab-michelle-chen-cloudflare|#1803 — Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare]]
+- [[1804-K5_ST-kMrvY-stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean|#1804 — Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean]]
+- [[1805-DQwcuXgAIA0-your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo|#1805 — Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo]]
+- [[1806-oeknLUsN_GE-agents-made-code-free-maintaining-it-didn-t-get-cheaper-dmitry-buykin-maersk|#1806 — Agents Made Code Free. Maintaining It Didn't Get Cheaper. - Dmitry Buykin, Maersk]]
+- [[1808-438fSpJ-FjE-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley|#1808 — Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley]]
+- [[1809-1S4hx3wgvBE-stop-building-software-factories-justin-mccarthy-diffusion|#1809 — Stop Building Software Factories — Justin McCarthy, Diffusion]]
+- [[1810-6zJIyE-Wy_8-the-true-cost-of-ai-coding-scott-tolinski-syntax|#1810 — The True Cost of AI Coding — Scott Tolinski, Syntax]]
+- [[1812-CPFzXqnxIfk-scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh-shrivastava-netflix|#1812 — Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix]]
+- [[1816-L7hEflQAQeg-your-automation-is-overthinking-it-chibi-vikram-kevin-bernstein-uipath|#1816 — Your Automation Is Overthinking It — Chibi Vikram & Kevin Bernstein, UiPath]]
+- [[1817-Zo4hSRXD1Ww-closing-the-agentic-loop-kent-c-dodds|#1817 — Closing the Agentic Loop — Kent C. Dodds]]
+- [[1818-EQHbmhPT4oY-from-filesystems-to-databases-joe-zein-soal-labs|#1818 — From Filesystems to Databases — Joe Zein, Soal Labs]]
+- [[1820-sMkeP2FQWbc-the-new-job-of-the-data-team-is-providing-context-to-ai-george-fraser-fivetran|#1820 — The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran]]
+- [[1821-cjiIvQqN5eI-proactive-agent-engineering-sydney-runkle-langchain|#1821 — Proactive Agent Engineering — Sydney Runkle, LangChain]]
+- [[1823-5cLSqc4i3WY-what-will-you-build-when-ai-is-10x-faster-natalie-serrino-gimlet-labs|#1823 — What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs]]
+- [[1827-OU0iA4Xo3Xw-stop-prompting-start-delegating-ross-cefalu-dex-horthy-factory|#1827 — Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory]]
+- [[1832-jluFLznjXSo-the-new-job-of-the-data-team-is-providing-context-to-ai-george-fraser-fivetran|#1832 — The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran]]
+- [[1833-JNcLmpm7Gds-judgement-is-the-last-job-ishaan-dey-google-deepmind|#1833 — Judgement Is the Last Job — Ishaan Dey, Google DeepMind]]
+- [[1836-u97zh6Rx8to-should-this-merge-itamar-friedman-qodo|#1836 — Should This Merge? — Itamar Friedman, Qodo]]
+- [[1838-hUCn9ZnXujQ-build-a-coding-agent-harness-from-an-empty-loop-tejas-kumar-ibm|#1838 — Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM]]
+- [[1839-TI9MiZJnFSg-building-world-class-gtm-into-an-agent-mihail-eric-monaco|#1839 — Building World-Class GTM into an Agent — Mihail Eric, Monaco]]
+- [[1840-Hs6nyeN5-bw-fighting-slop-ankit-jain-aviator|#1840 — Fighting Slop — Ankit Jain, Aviator]]
+- [[1841-QMtY2ZVLyUY-agent-shapes-from-long-horizon-to-open-ended-yacine-mahdid-deeplearningexplained|#1841 — Agent Shapes: From Long-Horizon to Open-Ended — Yacine Mahdid, @deeplearningexplained]]
 
 ## Notes
 

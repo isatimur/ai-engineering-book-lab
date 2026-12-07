@@ -2,12 +2,12 @@
 
 ## Corpus coverage
 
-- Total tagged videos: 138
+- Total tagged videos: 139
 
 ## Cross-video synthesis
 
-- This theme appears across 138 talks, suggesting it is a durable pillar rather than a one-off trend.
-- Most common adjacent themes: Evals & Reliability (36), RAG & Retrieval (17), Coding Agents (15).
+- This theme appears across 139 talks, suggesting it is a durable pillar rather than a one-off trend.
+- Most common adjacent themes: Evals & Reliability (36), RAG & Retrieval (18), Coding Agents (15).
 - Representative talks: #7 Running LLMs on your iPhone: 40 tok/s Gemma 4 with MLX — Adrien Grondin, Locally AI; #9 Gemma, DeepMind's Family of Open Models — Omar Sanseviero, Google DeepMind; #13 How Google DeepMind is researching the next Frontier of AI for Gemini — Raia Hadsell, VP of Research.
 
 ## Seed videos
@@ -150,6 +150,7 @@
 - [[1046-4loPnxvWWhg-your-fine-tuned-model-is-tech-debt-a-50x-roi-house-of-cards-dan-bjornn-lease-end|#1046 — Your Fine-Tuned Model Is Tech Debt: A 50x ROI House of Cards — Dan Bjornn, Lease End]]
 - [[1316-XczFLWEntiE-ai-apps-in-a-flash-ship-to-gpus-without-docker-dean-qui-anola-runpod|#1316 — AI Apps in a Flash: Ship to GPUs Without Docker — Dean Quiñanola, Runpod]]
 - [[1393-Wk2bUUGFC_o-why-ai-startups-will-disappear-without-compute-markets-evan-conrad-san-francisco-compute|#1393 — Why AI Startups Will Disappear Without Compute Markets — Evan Conrad, San Francisco Compute]]
+- [[1735-cWrYEBlWpcY-stop-shipping-llm-settings-that-only-win-on-paper-rohan-pandey-balaji-varadarajan-digitalo|#1735 — Stop Shipping LLM Settings That Only Win on Paper - Rohan Pandey & Balaji Varadarajan, DigitalOcean]]
 
 ## Notes
 
